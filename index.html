@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ativar Netflix - Irmão Lucas Telas Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efeitos de luz e partículas */
+        .light-effect {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(229,9,20,0.4) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(20px);
+            z-index: 0;
+            animation: moveLight 15s infinite alternate ease-in-out;
+        }
+
+        .light-effect:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            animation-delay: 0s;
+        }
+
+        .light-effect:nth-child(2) {
+            bottom: 5%;
+            right: 15%;
+            width: 350px;
+            height: 350px;
+            animation-delay: -5s;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(229, 9, 20, 0.6);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes moveLight {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, 50px) scale(1.2);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(229, 9, 20, 0.25),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            animation: containerGlow 3s infinite alternate;
+        }
+
+        @keyframes containerGlow {
+            0% {
+                box-shadow: 0 15px 35px rgba(229, 9, 20, 0.25),
+                            0 0 0 1px rgba(255, 255, 255, 0.1);
+            }
+            100% {
+                box-shadow: 0 15px 45px rgba(229, 9, 20, 0.4),
+                            0 0 15px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+            transform: translateZ(20px);
+        }
+
+        .logo {
+            width: 180px;
+            filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.7));
+        }
+
+        h1 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 26px;
+            text-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+            letter-spacing: 1px;
+            transform: translateZ(15px);
+        }
+
+        .instructions {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transform: translateZ(10px);
+        }
+
+        .instructions p {
+            margin-bottom: 12px;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .highlight {
+            color: #e50914;
+            font-weight: bold;
+        }
+
+        .btn-activate {
+            display: inline-block;
+            background: linear-gradient(135deg, #e50914, #b8070f);
+            color: white;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(25px);
+            letter-spacing: 1px;
+        }
+
+        .btn-activate:hover {
+            transform: translateY(-5px) translateZ(30px);
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.6);
+        }
+
+        .btn-activate:active {
+            transform: translateY(2px) translateZ(25px);
+        }
+
+        .btn-activate::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 150%;
+            }
+        }
+
+        .signature {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            font-size: 16px;
+            border-top: 1px solid rgba(229, 9, 20, 0.3);
+            padding-top: 15px;
+            transform: translateZ(5px);
+            min-height: 30px;
+        }
+
+        .typewriter {
+            display: inline-block;
+            position: relative;
+        }
+
+        .typewriter::after {
+            content: "|";
+            position: absolute;
+            right: -5px;
+            color: #e50914;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .btn-activate {
+                padding: 14px 30px;
+                font-size: 16px;
+            }
+            
+            .logo {
+                width: 150px;
+            }
+            
+            .instructions p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efeitos de luz de fundo -->
+    <div class="light-effect"></div>
+    <div class="light-effect"></div>
+    
+    <!-- Partículas flutuantes -->
+    <div class="particles-container"></div>
+
+    <div class="container">
+        <div class="logo-container">
+            <!-- Logo Netflix -->
+            <svg class="logo" viewBox="0 0 111 30" fill="#e50914">
+                <path d="M105.06233,14.2806261 L110.999156,30 C109.249227,29.7497422 107.500234,29.4366857 105.718437,29.1554972 L102.374168,20.4686475 L98.9371075,28.4375293 C97.2499766,28.1563408 95.5928391,28.061674 93.9057081,27.8432843 L99.9372012,14.0931671 L94.4680851,-5.68434189e-14 L99.5313525,-5.68434189e-14 L102.593495,7.87421502 L105.874965,-5.68434189e-14 L110.999156,-5.68434189e-14 L105.06233,14.2806261 Z M90.4686475,-5.68434189e-14 L85.8749649,-5.68434189e-14 L85.8749649,27.2499766 C87.3746368,27.3437061 88.9371075,27.4055675 90.4686475,27.5930265 L90.4686475,-5.68434189e-14 Z M81.9055207,26.93692 C77.7186241,26.6557316 73.5307901,26.4064111 69.250164,26.3117443 L69.250164,-5.68434189e-14 L73.9366389,-5.68434189e-14 L73.9366389,21.8745899 C76.6248008,21.9373887 79.3120255,22.1557784 81.9055207,22.2804387 L81.9055207,26.93692 Z M64.2496954,10.6561065 L64.2496954,15.3435186 L57.8442216,15.3435186 L57.8442216,25.9996251 L53.2186709,25.9996251 L53.2186709,-5.68434189e-14 L66.3436123,-5.68434189e-14 L66.3436123,4.68741213 L57.8442216,4.68741213 L57.8442216,10.6561065 L64.2496954,10.6561065 Z M45.3435186,4.68741213 L45.3435186,26.2499766 C43.7810479,26.2499766 42.1876465,26.2499766 40.6561065,26.3117443 L40.6561065,4.68741213 L35.8121661,4.68741213 L35.8121661,-5.68434189e-14 L50.2183897,-5.68434189e-14 L50.2183897,4.68741213 L45.3435186,4.68741213 Z M30.749836,15.5928391 C28.687787,15.5928391 26.2498828,15.5928391 24.4999531,15.6875059 L24.4999531,22.6562939 C27.2499766,22.4678976 30,22.2495079 32.7809542,22.1557784 L32.7809542,26.6557316 L19.812541,27.6876933 L19.812541,-5.68434189e-14 L32.7809542,-5.68434189e-14 L32.7809542,4.68741213 L24.4999531,4.68741213 L24.4999531,10.9991564 C26.3126816,10.9991564 29.0936358,10.9054269 30.749836,10.9054269 L30.749836,15.5928391 Z M4.78114163,12.9684132 L4.78114163,29.3429562 C3.09401069,29.5313525 1.59340144,29.7497422 0,30 L0,-5.68434189e-14 L4.4690224,-5.68434189e-14 L10.562377,17.0315868 L10.562377,-5.68434189e-14 L15.2497891,-5.68434189e-14 L15.2497891,28.061674 C13.5935889,28.3437998 11.906458,28.4375293 10.1246602,28.6868498 L4.78114163,12.9684132 Z"></path>
+            </svg>
+        </div>
+
+        <h1>Ative sua Netflix na TV</h1>
+        
+        <div class="instructions">
+            <p>Para ativar sua Netflix na TV, clique no botão abaixo e entre em contato pelo WhatsApp.</p>
+            <p class="highlight">Suporte rápido e especializado</p>
+        </div>
+
+        <a href="https://wa.me/5521997128700" class="btn-activate">
+            <i class="fab fa-whatsapp"></i> Ativar pelo WhatsApp
+        </a>
+
+        <div class="signature">
+            <span class="typewriter" id="typewriter"></span>
+        </div>
+    </div>
+
+    <script>
+        // Criar partículas flutuantes
+        function createParticles() {
+            const container = document.querySelector('.particles-container');
+            const colors = ['#e50914', '#ff3b30', '#ff5e57', '#ff7f7a', '#ff9e9a'];
+            
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamanho e posição aleatórios
+                const size = Math.random() * 12 + 3;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 15 + 25;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}vw`;
+                particle.style.top = `100vh`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.background = color;
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Efeito de máquina de escrever em loop
+        function typeWriterEffect() {
+            const element = document.getElementById('typewriter');
+            const text = 'Irmão Lucas Telas Pro';
+            let speed = 100; // Velocidade de digitação
+            let eraseSpeed = 50; // Velocidade de apagar
+            let pauseTime = 2000; // Tempo pausa após escrever
+            let cursorPauseTime = 500; // Tempo pausa com cursor piscando
+            
+            let i = 0;
+            let isDeleting = false;
+            let isPaused = false;
+            
+            function type() {
+                if (!isPaused) {
+                    if (!isDeleting && i < text.length) {
+                        // Escrevendo
+                        element.innerHTML = text.substring(0, i+1);
+                        i++;
+                        setTimeout(type, speed);
+                    } else if (isDeleting && i > 0) {
+                        // Apagando
+                        element.innerHTML = text.substring(0, i-1);
+                        i--;
+                        setTimeout(type, eraseSpeed);
+                    } else if (!isDeleting && i === text.length) {
+                        // Pausa após escrever completo
+                        isPaused = true;
+                        setTimeout(() => {
+                            isPaused = false;
+                            isDeleting = true;
+                            setTimeout(type, cursorPauseTime);
+                        }, pauseTime);
+                    } else if (isDeleting && i === 0) {
+                        // Pausa após apagar completo
+                        isPaused = true;
+                        setTimeout(() => {
+                            isPaused = false;
+                            isDeleting = false;
+                            setTimeout(type, cursorPauseTime);
+                        }, cursorPauseTime);
+                    }
+                }
+            }
+            
+            // Iniciar o efeito
+            type();
+        }
+
+        // Inicializar efeitos quando a página carregar
+        window.onload = function() {
+            createParticles();
+            typeWriterEffect();
+        };
+    </script>
+</body>
+</html>
